@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copilot Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Copilot Studio <span id="provider-badge" style="font-size:0.6em;padding:2px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;cursor:pointer" title="Click to switch provider"></span></h1>
+      <div id="user-info">
+        <button id="btn-github-login">Login with GitHub</button>
+        <span id="github-user" style="display:none">
+          <img id="github-avatar" alt="" width="24" height="24" style="border-radius:50%;vertical-align:middle;margin-right:4px" />
+          <span id="github-login-name"></span>
+          <button id="btn-github-logout" style="margin-left:8px;font-size:0.75rem">Logout</button>
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left panel: chat + session controls -->
+      <section id="panel-left">
+        <div id="session-controls">
+          <button id="btn-new-session">New Session</button>
+          <select id="session-select">
+            <option value="">— select session —</option>
+          </select>
+          <button id="btn-destroy-session" class="danger">Destroy</button>
+        </div>
+
+        <div id="app-list">
+          <h3>Worker Apps</h3>
+          <ul id="apps-ul"></ul>
+        </div>
+
+        <div id="chat">
+          <div id="chat-messages"></div>
+          <form id="chat-form">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Describe your app or changes…"
+              autocomplete="off"
+            />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right panel: preview + code view -->
+      <section id="panel-right">
+        <div id="preview-bar">
+          <span id="preview-label">No preview</span>
+          <button id="btn-toggle-code">Code</button>
+          <button id="btn-refresh">Refresh</button>
+          <button id="btn-export" disabled>Export</button>
+          <button id="btn-delete-app" class="danger" disabled>Delete App</button>
+        </div>
+        <iframe id="preview-frame" src="about:blank"></iframe>
+        <div id="code-panel" style="display:none">
+          <div id="code-sidebar">
+            <ul id="file-tree"></ul>
+          </div>
+          <pre id="code-content"><code id="code-text">Select a file to view its contents.</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <details id="telemetry-panel">
+        <summary>Telemetry / Debug</summary>
+        <pre id="telemetry-log"></pre>
+      </details>
+    </footer>
+
+    <script>
+      // Cache-bust studio.js so browser always loads the latest version
+      const s = document.createElement("script");
+      s.src = "studio.js?v=" + Date.now();
+      document.body.appendChild(s);
+    </script>
+  </body>
+</html>

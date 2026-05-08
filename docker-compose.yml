@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: Dockerfile.studio
+    ports:
+      - "8000:8000"
+    environment:
+      - CONTAINER_PROVIDER=docker
+      - DOCKER_IMAGE=ghcp-session-agent:latest
+      - DOCKER_NETWORK=ghcp_network
+      - LOG_LEVEL=DEBUG
+      - DEBUG=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # Let Studio manage containers
+    networks:
+      - ghcp_network
+    depends_on: []
+
+networks:
+  ghcp_network:
+    driver: bridge
