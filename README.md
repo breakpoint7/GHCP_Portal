@@ -136,6 +136,8 @@ The GitHub Copilot SDK is normally something you embed in an editor or CLI. Wrap
 
 This repo is a working sketch of that pattern. Take it apart, fork it, replace pieces, prove me wrong about things — that's the whole point.
 
+## Screenshot Example
+![alt text](image.png)
 ## Documentation
 
 | Doc | What's in it |
